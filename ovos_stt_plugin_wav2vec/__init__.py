@@ -3,9 +3,9 @@ from typing import Optional
 
 import torch
 import torchaudio
+from linguatag import standardize_lang
 from ovos_plugin_manager.templates.stt import STT
 from ovos_utils import classproperty
-from ovos_utils.lang import standardize_lang_tag
 from ovos_plugin_manager.utils.audio import AudioData, AudioFile
 from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
 
@@ -143,7 +143,7 @@ class Wav2VecSTT(STT):
 
     @classproperty
     def available_languages(cls) -> set:
-        return set(standardize_lang_tag(t) for t in cls.LANG2MODEL.keys())
+        return set(standardize_lang(t, macro=True) for t in cls.LANG2MODEL.keys())
 
     def transcribe_file(self, file_path: str) -> str:
         waveform, sample_rate = torchaudio.load(file_path)

@@ -21,7 +21,7 @@ dependencies = [
     "transformers",
     "torch",
     "torchaudio",
-    "langcodes",
+    "linguatag>=7.5.13a1",
 ]
 
 [project.urls]
