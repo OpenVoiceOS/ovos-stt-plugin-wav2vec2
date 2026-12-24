@@ -29,7 +29,8 @@ The repository has no tests.
 | :--- | :--- |
 | `uv build`, then install the wheel | `build_tests.yml` |
 | `uv build`, install the wheel, then check that OPM finds the plugin | `opm-check.yml` |
-| `ruff check . --exclude _gh_automations` | `lint.yml` |
+| `ruff check . --exclude _gh_automations` (a finding does not fail the job) | `lint.yml` |
+| `actionlint -shellcheck= -pyflakes=` (a finding fails the job) | `lint.yml` |
 
 `license_check.yml`, `pip_audit.yml`, `repo-health.yml` and `release-preview.yml` run shared jobs from `OpenVoiceOS/gh-automations`.
 
