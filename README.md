@@ -27,11 +27,11 @@ pip install ovos-stt-plugin-wav2vec
 
 If your language is not in the list below, use `"facebook/mms-1b-all"` as the model. In that case, use the dedicated [ovos-stt-plugin-mms](https://github.com/OpenVoiceOS/ovos-stt-plugin-mms) plugin instead.
 
-Supported languages: `ab`, `ar`, `as`, `ba`, `bas`, `bg`, `bn`, `br`, `ca`, `cnh`, `cv`, `cy`,
-`cz`, `da`, `de`, `el`, `en`, `eo`, `es`, `fa`, `fi`, `fr`, `ga`, `gl`, `gn`, `ha`, `he`,
-`hi`, `hk`, `hu`, `hy`, `ia`, `id`, `it`, `jp`, `jv`, `ka`, `ko`, `ku`, `ky`, `lb`, `lg`,
-`lt`, `ml`, `mn`, `mr`, `mt`, `ne`, `nl`, `or`, `pa`, `pl`, `pt`, `rm-sursilv`, `rm-vallader`,
-`ro`, `ru`, `sah`, `sk`, `sl`, `su`, `sv`, `sw`, `ta`, `te`, `tr`, `tt`, `uk`, `ur`, `vi`, `zh`
+Supported languages: `ab`, `ar`, `as`, `ba`, `bas`, `bg`, `bn`, `br`, `ca`, `cnh`, `cs`, `cv`,
+`cy`, `da`, `de`, `el`, `en`, `eo`, `es`, `fa`, `fi`, `fr`, `ga`, `gl`, `gn`, `ha`, `he`, `hi`,
+`hu`, `hy`, `ia`, `id`, `it`, `ja`, `jv`, `ka`, `ko`, `ku`, `ky`, `lb`, `lg`, `lt`, `ml`, `mn`,
+`mr`, `mt`, `ne`, `nl`, `or`, `pa`, `pl`, `pt`, `rm-sursilv`, `rm-vallader`, `ro`, `ru`, `sah`,
+`sk`, `sl`, `su`, `sv`, `sw`, `ta`, `te`, `tr`, `tt`, `uk`, `ur`, `vi`, `yue`, `zh`
 
 The plugin maps each language to a default model:
 
@@ -48,7 +48,7 @@ LANG2MODEL = {
     "fr": "jonatasgrosman/wav2vec2-large-xlsr-53-french",
     "de": "jonatasgrosman/wav2vec2-large-xlsr-53-german",
     "nl": "jonatasgrosman/wav2vec2-large-xlsr-53-dutch",
-    "jp": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "ja": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
     "pl": "jonatasgrosman/wav2vec2-large-xlsr-53-polish",
     "hu": "jonatasgrosman/wav2vec2-large-xlsr-53-hungarian",
     "ar": "jonatasgrosman/wav2vec2-large-xlsr-53-arabic",
@@ -96,7 +96,7 @@ LANG2MODEL = {
 
     "da": "vachonni/wav2vec2-large-xls-r-300m-dansk-CV-80",
     "ml": "Bluecast/wav2vec2-Malayalam",
-    "hk": "voidful/wav2vec2-large-xlsr-53-hk",
+    "yue": "voidful/wav2vec2-large-xlsr-53-hk",
     "ko": "kresnik/wav2vec2-large-xlsr-korean",
     "vi": "nguyenvulebinh/wav2vec2-base-vietnamese-250h",
     "bn": "arijitx/wav2vec2-large-xlsr-bengali",
@@ -108,7 +108,7 @@ LANG2MODEL = {
     "he": "imvladikon/wav2vec2-large-xlsr-53-hebrew",
     "sv": "KBLab/wav2vec2-large-xlsr-53-swedish",
     "ca": "PereLluis13/wav2vec2-xls-r-1b-ca-lm",
-    "cz": "arampacha/wav2vec2-large-xlsr-czech",
+    "cs": "arampacha/wav2vec2-large-xlsr-czech",
     "sw": "alokmatta/wav2vec2-large-xlsr-53-sw",
     "uk": "arampacha/wav2vec2-xls-r-1b-uk",
     "pa": "kingabzpro/wav2vec2-large-xlsr-53-punjabi",

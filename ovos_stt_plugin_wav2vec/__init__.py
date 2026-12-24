@@ -32,7 +32,7 @@ class Wav2VecSTT(STT):
         "en": "jonatasgrosman/wav2vec2-xls-r-1b-english",  # <- bigger but better
         "zh": "jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn",
         "ru": "jonatasgrosman/wav2vec2-large-xlsr-53-russian",
-        "jp": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+        "ja": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
         "hu": "jonatasgrosman/wav2vec2-large-xlsr-53-hungarian",
         "ar": "jonatasgrosman/wav2vec2-large-xlsr-53-arabic",
         "fa": "jonatasgrosman/wav2vec2-large-xlsr-53-persian",
@@ -87,7 +87,7 @@ class Wav2VecSTT(STT):
         # "ar": "infinitejoy/wav2vec2-large-xls-r-300m-arabic",
         # "id": "infinitejoy/wav2vec2-large-xls-r-300m-indonesian",
 
-        "cz": "arampacha/wav2vec2-large-xlsr-czech",
+        "cs": "arampacha/wav2vec2-large-xlsr-czech",
         "uk": "arampacha/wav2vec2-large-xlsr-ukrainian",
 
         # "sv": "KBLab/wav2vec2-base-voxpopuli-sv-swedish",  # <- smaller
@@ -103,7 +103,7 @@ class Wav2VecSTT(STT):
         "ko": "kresnik/wav2vec2-large-xlsr-korean",
         "vi": "nguyenvulebinh/wav2vec2-base-vietnamese-250h",
         "ml": "Bluecast/wav2vec2-Malayalam",
-        "hk": "voidful/wav2vec2-large-xlsr-53-hk",
+        "yue": "voidful/wav2vec2-large-xlsr-53-hk",
         "bn": "arijitx/wav2vec2-large-xlsr-bengali",
         "eo": "cpierse/wav2vec2-large-xlsr-53-esperanto",
         "te": "anuragshas/wav2vec2-large-xlsr-53-telugu",
@@ -128,10 +128,13 @@ class Wav2VecSTT(STT):
         # "pt": "Edresson/wav2vec2-large-xlsr-coraa-portuguese"
     }
 
+    # country codes that a config file can hold
+    LANG_ALIASES = {"jp": "ja", "cz": "cs", "hk": "yue"}
+
     def __init__(self, config: dict = None):
         super().__init__(config)
         model = self.config.get("model")
-        lang = self.lang.split("-")[0]
+        lang = self._model_lang(self.lang)
         if not model and lang in self.LANG2MODEL:
             model = self.LANG2MODEL[lang]
         if not model:
@@ -140,6 +143,12 @@ class Wav2VecSTT(STT):
         self.asr_model = Wav2Vec2ForCTC.from_pretrained(model)
         if self.config.get("use_cuda"):
             self.asr_model.to("cuda")
+
+    @classmethod
+    def _model_lang(cls, lang: str) -> str:
+        """The key of LANG2MODEL for a language tag."""
+        lang = lang.split("-")[0]
+        return cls.LANG_ALIASES.get(lang, lang)
 
     @classproperty
     def available_languages(cls) -> set:
@@ -161,7 +170,7 @@ class Wav2VecSTT(STT):
 
     def execute(self, audio: AudioData, language: Optional[str] = None):
         language = language or self.lang
-        if language.split("-")[0] not in self.available_languages:
+        if not self.config.get("model") and self._model_lang(language) not in self.LANG2MODEL:
             raise ValueError(f"'lang' {language} not supported")
         with NamedTemporaryFile("wb", suffix=".wav") as f:
             f.write(audio.get_wav_data())
