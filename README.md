@@ -48,8 +48,8 @@ Set the plugin in `mycroft.conf`:
 | `use_cuda` | not set | `true` runs the model on a CUDA device. |
 
 Without `model`, the plugin does not start for a language that has no default model.
-A request in a language that has no default model fails, also with `model` set.
-Some codes differ from the standard tags, for example `jp` for Japanese and `cz` for Czech.
+A request in a language that has no default model fails, also with `model` set ([pull request #29](https://github.com/OpenVoiceOS/ovos-stt-plugin-wav2vec2/pull/29)).
+Some codes differ from the standard tags, for example `jp` for Japanese and `cz` for Czech ([pull request #29](https://github.com/OpenVoiceOS/ovos-stt-plugin-wav2vec2/pull/29)).
 [Models and languages](docs/models.md) lists the codes.
 
 ## Example

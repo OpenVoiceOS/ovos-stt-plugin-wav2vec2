@@ -32,6 +32,7 @@ If the code is not there, the request raises `ValueError`, also when `model` is 
 
 So `model` changes the model of a listed language. It does not add a language.
 For a model of another language, call [`transcribe_file`](python.md#transcribe-a-file) from Python.
+This limit is tracked in [pull request #29](https://github.com/OpenVoiceOS/ovos-stt-plugin-wav2vec2/pull/29).
 
 ## Codes that differ from the standard tags
 
@@ -44,6 +45,7 @@ For a model of another language, call [`transcribe_file`](python.md#transcribe-a
 | `rm-vallader` | `rm-vallader` (Romansh, Vallader) | No value of `lang` selects this model, because the plugin reads only `rm`. |
 
 To use a Romansh model, set `model` to its id and call [`transcribe_file`](python.md#transcribe-a-file).
+These limits are tracked in [pull request #29](https://github.com/OpenVoiceOS/ovos-stt-plugin-wav2vec2/pull/29) (codes) and [issue #30](https://github.com/OpenVoiceOS/ovos-stt-plugin-wav2vec2/issues/30) (Romansh).
 
 ## Default models
 
