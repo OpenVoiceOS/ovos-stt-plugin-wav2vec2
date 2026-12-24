@@ -42,7 +42,9 @@ python3 docs/check_examples.py
 ## Rules
 
 - Open a pull request against `dev`.
-- A merge to `dev` publishes an alpha release (`release_workflow.yml`). A push to `master` publishes a stable release (`publish_stable.yml`).
+- A merge to `dev` publishes an alpha release (`release_workflow.yml`), except when the pull request changes only documentation. A push to `master` publishes a stable release (`publish_stable.yml`).
+- Documentation in that rule means the Markdown files in the root (not `CHANGELOG.md`), and the Markdown files and pictures in `docs/`. `docs/check_examples.py` is not documentation. The source is `scripts/docs_only.py` of `OpenVoiceOS/gh-automations`.
 - The release workflows write `version.py`. Do not edit it, and keep the `START_VERSION_BLOCK` and `END_VERSION_BLOCK` lines.
 - `LANG2MODEL` keys are compared with the part of a language tag before the first `-`. A key that contains `-` matches no request.
-- A change to `LANG2MODEL` or to a config key needs the same change in `README.md` and `docs/models.md`.
+- A change to `LANG2MODEL` needs the same change in the tables of `docs/models.md`. Keep the number of codes in `docs/index.md` correct. `README.md` names `jp` and `cz` as examples, so change it when one of those keys changes.
+- A change to a config key needs the same change in `README.md` and in the pages of `docs/`. The documentation check does not compare the key list in `docs/python.md`.
