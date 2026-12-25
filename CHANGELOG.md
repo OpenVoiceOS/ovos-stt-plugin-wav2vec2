@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.4a2](https://github.com/OpenVoiceOS/ovos-stt-plugin-wav2vec2/tree/0.3.4a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-stt-plugin-wav2vec2/compare/0.3.4a1...0.3.4a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#31](https://github.com/OpenVoiceOS/ovos-stt-plugin-wav2vec2/pull/31) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.4a1](https://github.com/OpenVoiceOS/ovos-stt-plugin-wav2vec2/tree/0.3.4a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-stt-plugin-wav2vec2/compare/0.3.3a8...0.3.4a1)
